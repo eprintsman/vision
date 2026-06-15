@@ -87,9 +87,10 @@ docker compose exec postgres pg_dump -U vision -d vision -F c -f /tmp/vision.dum
 docker cp vision-postgres-1:/tmp/vision.dump database/backups/vision.dump
 ```
 
-Рабочий интерфейс и API публикуются на порту, указанном в `VISION_PORT`
-(по умолчанию `8000`). PostgreSQL не публикуется на хост и доступен только
-контейнеру backend. Контейнер Vite запускается отдельно только для разработки:
+Рабочий интерфейс и API публикуются контейнером Nginx на внешнем порту `80`.
+FastAPI-контейнер backend доступен только внутри Docker-сети на порту `8000`,
+а PostgreSQL не публикуется на хост. Контейнер Vite запускается отдельно только
+для разработки:
 
 ```bash
 docker compose --profile dev up frontend
