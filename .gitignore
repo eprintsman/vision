@@ -1,6 +1,11 @@
 .venv/
+.env
 __pycache__/
 *.py[cod]
 .ruff_cache/
 .pytest_cache/
-data/scenes.json
+node_modules/
+dist/
+*.tsbuildinfo
+backend/data/*.json
+database/backups/*.dump

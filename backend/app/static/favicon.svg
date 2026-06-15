@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="#07133A"/>
+
+  <!-- Eye -->
+  <path d="M176 125C206 90 306 90 336 125C306 160 206 160 176 125Z"
+        stroke="#B9B6FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="125" r="28" stroke="#9B7CFF" stroke-width="8"/>
+  <circle cx="256" cy="125" r="14" fill="#07133A"/>
+  <circle cx="268" cy="112" r="5" fill="#D8D5FF"/>
+
+  <!-- Vision rays -->
+  <path d="M238 151L105 415" stroke="#8F73FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 16" opacity="0.8"/>
+  <path d="M256 158L256 365" stroke="#B9B6FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 16" opacity="0.75"/>
+  <path d="M274 151L407 415" stroke="#8F73FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 16" opacity="0.8"/>
+
+  <!-- Pyramid solid edges -->
+  <path d="M256 190L112 420" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <path d="M256 190L400 420" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <path d="M112 420L400 420" stroke="white" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Pyramid dashed inner edges -->
+  <path d="M112 420L256 360" stroke="#AFA7FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <path d="M400 420L256 360" stroke="#AFA7FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <path d="M256 190L256 360" stroke="#AFA7FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14"/>
+
+  <!-- Section plane -->
+  <path d="M165 310L256 255L347 310L256 340Z"
+        fill="#7B4DFF" fill-opacity="0.55"
+        stroke="#9B7CFF" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Vertices -->
+  <circle cx="256" cy="190" r="12" fill="white"/>
+  <circle cx="112" cy="420" r="12" fill="white"/>
+  <circle cx="400" cy="420" r="12" fill="white"/>
+  <circle cx="256" cy="360" r="12" fill="#9B7CFF"/>
+  <circle cx="165" cy="310" r="11" fill="#9B7CFF"/>
+  <circle cx="347" cy="310" r="11" fill="#9B7CFF"/>
+</svg>
+

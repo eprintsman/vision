@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vision</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/static/favicon.png" />
+    <link rel="stylesheet" href="/static/styles.css?v=stable-derived-points-2" />
+    <script>
+      try {
+        const theme = localStorage.getItem("vision-theme");
+        if (theme === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (error) {}
+    </script>
+    <script src="/static/vendor/lucide/lucide.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three/three.module.js",
+          "three/addons/": "/static/vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar sidebar-left" aria-label="Панель добавления объектов">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="/static/favicon.svg" alt="" />
+          </div>
+          <div>
+            <strong>Vision</strong>
+          </div>
+        </header>
+
+        <section class="panel-section">
+          <h2>Тела</h2>
+          <div class="tool-grid">
+            <button class="tool-button" data-add="box" type="button">
+              <i data-lucide="box"></i>
+              <span>Параллелепипед</span>
+            </button>
+            <button class="tool-button" data-add="cube" type="button">
+              <i data-lucide="box"></i>
+              <span>Куб</span>
+            </button>
+            <button class="tool-button" data-add="sphere" type="button">
+              <i data-lucide="circle"></i>
+              <span>Сфера</span>
+            </button>
+            <button class="tool-button" data-add="cylinder" type="button">
+              <i data-lucide="cylinder"></i>
+              <span>Цилиндр</span>
+            </button>
+            <button class="tool-button" data-add="cone" type="button">
+              <i data-lucide="cone"></i>
+              <span>Конус</span>
+            </button>
+            <button class="tool-button" data-add="pyramid" type="button">
+              <i data-lucide="triangle"></i>
+              <span>Пирамида</span>
+            </button>
+            <button class="tool-button" data-add="prism" type="button">
+              <i data-lucide="box"></i>
+              <span>Призма</span>
+            </button>
+            <button class="tool-button" data-add="truncatedCone" type="button">
+              <i data-lucide="cone"></i>
+              <span>Усечённый конус</span>
+            </button>
+            <button class="tool-button" data-add="truncatedPyramid" type="button">
+              <i data-lucide="triangle"></i>
+              <span>Усечённая пирамида</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Построения</h2>
+          <div class="tool-grid">
+            <button class="tool-button" id="point-tool" type="button" title="Поставить точку на линии или поверхности" aria-pressed="false">
+              <i data-lucide="circle-dot"></i>
+              <span>Точка</span>
+            </button>
+            <button class="tool-button" id="segment-tool" type="button" title="Построить отрезок по двум точкам" aria-pressed="false">
+              <i data-lucide="minus"></i>
+              <span>Отрезок</span>
+            </button>
+            <button class="tool-button" id="line-tool" type="button" title="Построить прямую по двум точкам" aria-pressed="false">
+              <i data-lucide="move-horizontal"></i>
+              <span>Прямая</span>
+            </button>
+            <button class="tool-button" id="ray-tool" type="button" title="Построить луч по двум точкам" aria-pressed="false">
+              <i data-lucide="arrow-up-right"></i>
+              <span>Луч</span>
+            </button>
+            <button class="tool-button" id="bisector-tool" type="button" title="Построить биссектрису по трём точкам" aria-pressed="false">
+              <svg class="geometry-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 19 20 5"></path>
+                <path d="M3 19h18"></path>
+                <path d="M3 19 20 12"></path>
+                <path d="M7.5 15.3a6 6 0 0 1 1.1 1.6"></path>
+                <path d="M8.6 16.9A6 6 0 0 1 9 19"></path>
+              </svg>
+              <span>Биссектриса</span>
+            </button>
+            <button class="tool-button" id="median-tool" type="button" title="Построить медиану по трём точкам или по точке и отрезку" aria-pressed="false">
+              <svg class="geometry-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 19.5 12 4l8.5 15.5Z"></path>
+                <path d="M12 4v15.5"></path>
+                <path d="M7.5 18v3"></path>
+                <path d="M16.5 18v3"></path>
+                <circle class="solid-point" cx="12" cy="19.5" r="1.35"></circle>
+              </svg>
+              <span>Медиана</span>
+            </button>
+            <button class="tool-button" id="altitude-tool" type="button" title="Построить высоту по трём точкам или по точке и прямой" aria-pressed="false">
+              <svg class="geometry-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 19.5 12 4l8.5 15.5Z"></path>
+                <path d="M12 4v15.5"></path>
+                <path d="M12 16.5h3v3"></path>
+              </svg>
+              <span>Высота</span>
+            </button>
+            <button class="tool-button" id="perpendicular-tool" type="button" title="Построить перпендикуляр через точку к выбранной прямой" aria-pressed="false">
+              <svg class="geometry-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 19h18"></path>
+                <path d="M12 4v15"></path>
+                <path d="M12 15h4v4"></path>
+              </svg>
+              <span>Перпендикуляр</span>
+            </button>
+            <button class="tool-button" id="parallel-tool" type="button" title="Построить параллельную прямую через выбранную точку" aria-pressed="false">
+              <i data-lucide="equal"></i>
+              <span>Параллельная</span>
+            </button>
+            <button class="tool-button" id="midpoint-tool" type="button" title="Поставить точку в середине отрезка" aria-pressed="false">
+              <svg class="geometry-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h18"></path>
+                <circle cx="3" cy="12" r="1.3"></circle>
+                <circle class="solid-point" cx="12" cy="12" r="2"></circle>
+                <circle cx="21" cy="12" r="1.3"></circle>
+              </svg>
+              <span>Середина отрезка</span>
+            </button>
+            <button class="tool-button" id="plane-tool" type="button" title="Построить плоскость по трём точкам" aria-pressed="false">
+              <svg class="geometry-tool-icon plane-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 18.5 7.5 6h13.5l-4.5 12.5Z"></path>
+                <text x="8.2" y="14.2">α</text>
+              </svg>
+              <span>Плоскость</span>
+            </button>
+            <button class="tool-button" id="planimetry-tool" type="button" title="Построить сечение по трём точкам" aria-pressed="false">
+              <i data-lucide="scan"></i>
+              <span>Сечение</span>
+            </button>
+            <button class="tool-button" data-add="label" type="button">
+              <i data-lucide="type"></i>
+              <span>Подпись</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section object-section">
+          <div class="section-row">
+            <h2>Объекты</h2>
+            <span id="object-count" class="count-pill">0</span>
+          </div>
+          <div id="object-list" class="object-list" role="list"></div>
+        </section>
+      </aside>
+
+      <div
+        class="sidebar-resizer sidebar-resizer-left"
+        id="left-sidebar-resizer"
+        role="separator"
+        aria-label="Изменить ширину левой панели"
+        aria-orientation="vertical"
+      ></div>
+
+      <main class="viewport-shell" aria-label="3D пространство">
+        <div class="scene-toolbar">
+          <div class="toolbar-group">
+            <button class="icon-button" id="undo-action" type="button" title="Отменить действие (Ctrl+Z)" aria-label="Отменить действие" disabled>
+              <i data-lucide="undo-2"></i>
+            </button>
+            <button class="icon-button" id="redo-action" type="button" title="Вернуть действие (Ctrl+Y)" aria-label="Вернуть действие" disabled>
+              <i data-lucide="redo-2"></i>
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button class="icon-button" id="mode-select" type="button" title="Выбор">
+              <i data-lucide="mouse-pointer-2"></i>
+            </button>
+            <button class="icon-button active" id="mode-move" type="button" title="Перемещение">
+              <i data-lucide="move-3d"></i>
+            </button>
+            <button class="icon-button" id="mode-rotate" type="button" title="Вращение">
+              <i data-lucide="rotate-3d"></i>
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button class="icon-button" id="reset-camera" type="button" title="Сброс камеры">
+              <i data-lucide="camera"></i>
+            </button>
+            <button class="icon-button" id="fit-scene" type="button" title="Вписать сцену">
+              <i data-lucide="maximize-2"></i>
+            </button>
+            <button class="icon-button active" id="toggle-lengths" type="button" title="Скрыть длины" aria-label="Скрыть длины" aria-pressed="true">
+              <i data-lucide="ruler"></i>
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" title="Включить темную тему" aria-label="Включить темную тему" aria-pressed="false">
+              <i class="theme-icon theme-icon-dark" data-lucide="moon"></i>
+              <i class="theme-icon theme-icon-light" data-lucide="sun"></i>
+            </button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="scene-title">
+            <input id="scene-name" maxlength="120" value="Новая сцена" aria-label="Название сцены" />
+          </div>
+        </div>
+        <div id="canvas-wrap" class="canvas-wrap">
+          <canvas id="scene-canvas"></canvas>
+        </div>
+        <footer class="statusbar">
+          <span id="status-text">Готово</span>
+          <span id="camera-position"></span>
+        </footer>
+      </main>
+
+      <div
+        class="sidebar-resizer sidebar-resizer-right"
+        id="right-sidebar-resizer"
+        role="separator"
+        aria-label="Изменить ширину правой панели"
+        aria-orientation="vertical"
+      ></div>
+
+      <aside class="sidebar sidebar-right" aria-label="Инспектор свойств">
+        <section class="panel-section first-section account-section">
+          <div class="section-row">
+            <h2>Аккаунт</h2>
+            <span id="auth-badge" class="auth-badge">Гость</span>
+          </div>
+          <div id="auth-user-panel" class="auth-user-panel" hidden>
+            <div class="auth-user-main">
+              <strong id="auth-nickname"></strong>
+              <span id="auth-email"></span>
+            </div>
+            <button class="command-button wide" id="auth-logout" type="button">
+              <i data-lucide="log-out"></i>
+              <span>Выйти</span>
+            </button>
+          </div>
+          <form id="auth-form" class="auth-form" data-mode="login" autocomplete="off">
+            <div class="auth-tabs" role="tablist" aria-label="Режим авторизации">
+              <button class="auth-tab active" data-auth-mode="login" type="button">Вход</button>
+              <button class="auth-tab" data-auth-mode="register" type="button">Регистрация</button>
+            </div>
+            <label class="field login-only">
+              <span>Логин или email</span>
+              <input id="auth-identifier" name="login-identifier" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            </label>
+            <label class="field register-only">
+              <span>Логин</span>
+              <input id="auth-register-nickname" name="register-nickname" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="2" maxlength="40" />
+            </label>
+            <label class="field register-only">
+              <span>Email</span>
+              <input id="auth-email-input" name="register-email" type="email" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <span class="password-input-wrap">
+                <input id="auth-password" name="login-password" type="password" autocomplete="off" minlength="6" maxlength="128" />
+                <button
+                  class="password-visibility-button"
+                  id="auth-password-toggle"
+                  type="button"
+                  title="Показать пароль"
+                  aria-label="Показать пароль"
+                  aria-pressed="false"
+                >
+                  <i class="password-hidden-icon" data-lucide="eye"></i>
+                  <i class="password-visible-icon" data-lucide="eye-off"></i>
+                </button>
+              </span>
+            </label>
+            <button class="command-button primary wide" id="auth-submit" type="submit">
+              <i data-lucide="log-in"></i>
+              <span id="auth-submit-label">Войти</span>
+            </button>
+            <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="panel-section">
+          <h2>Сцена</h2>
+          <div class="scene-actions">
+            <select id="scene-list" aria-label="Сохраненные сцены" hidden></select>
+            <div class="action-row">
+              <button class="command-button" id="new-scene" type="button">
+                <i data-lucide="plus"></i>
+                <span>Новая</span>
+              </button>
+              <button class="command-button" id="load-scene" type="button">
+                <i data-lucide="files"></i>
+                <span>Файлы</span>
+              </button>
+            </div>
+            <div class="action-row">
+              <button class="command-button primary" id="save-scene" type="button">
+                <i data-lucide="save"></i>
+                <span>Сохранить</span>
+              </button>
+              <button class="command-button danger" id="delete-scene" type="button">
+                <i data-lucide="trash-2"></i>
+                <span>Удалить</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Экспорт</h2>
+          <div class="action-row">
+            <button class="command-button" id="export-json" type="button">
+              <i data-lucide="file-json"></i>
+              <span>JSON</span>
+            </button>
+            <button class="command-button" id="export-png" type="button">
+              <i data-lucide="image-down"></i>
+              <span>PNG</span>
+            </button>
+          </div>
+          <input id="import-json-file" type="file" accept="application/json" hidden />
+          <button class="command-button wide" id="import-json" type="button">
+            <i data-lucide="upload"></i>
+            <span>Импорт JSON</span>
+          </button>
+        </section>
+
+        <section class="panel-section inspector-section">
+          <div class="section-row">
+            <h2 id="inspector-heading">Свойства</h2>
+            <button class="icon-button danger-icon" id="delete-object" type="button" title="Удалить объект">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+          <form id="property-form" class="property-form"></form>
+        </section>
+      </aside>
+    </div>
+
+    <div class="planimetry-layer" id="planimetry-layer" hidden>
+      <section
+        class="planimetry-window"
+        id="planimetry-window"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="planimetry-title"
+      >
+        <header class="planimetry-header" id="planimetry-drag-handle">
+          <div class="planimetry-heading">
+            <h2 id="planimetry-title">Сечение</h2>
+            <p id="planimetry-plane-label"></p>
+          </div>
+          <button class="icon-button" id="planimetry-close" type="button" title="Закрыть" aria-label="Закрыть">
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+        <div class="planimetry-toolbar" aria-label="Инструменты сечения">
+          <button
+            class="icon-button"
+            id="planimetry-pencil"
+            type="button"
+            title="Карандаш"
+            aria-label="Карандаш"
+            aria-pressed="false"
+          >
+            <i data-lucide="pencil"></i>
+          </button>
+          <label class="planimetry-color" title="Цвет карандаша">
+            <span class="sr-only">Цвет карандаша</span>
+            <input id="planimetry-ink-color" type="color" value="#d95d39" />
+          </label>
+          <button
+            class="icon-button"
+            id="planimetry-clear"
+            type="button"
+            title="Очистить рисунок"
+            aria-label="Очистить рисунок"
+          >
+            <i data-lucide="eraser"></i>
+          </button>
+        </div>
+        <div class="planimetry-canvas-wrap">
+          <canvas id="planimetry-canvas" aria-label="Сечение выбранной плоскости"></canvas>
+        </div>
+        <div
+          class="planimetry-resize-handle"
+          id="planimetry-resize-handle"
+          role="separator"
+          aria-label="Изменить размер окна"
+        ></div>
+      </section>
+    </div>
+
+    <div class="confirmation-overlay" id="new-scene-confirmation" hidden>
+      <section class="confirmation-dialog" role="dialog" aria-modal="true" aria-labelledby="new-scene-confirmation-title">
+        <div class="confirmation-icon" aria-hidden="true">
+          <i data-lucide="save"></i>
+        </div>
+        <div>
+          <h2 id="new-scene-confirmation-title">Сохранить изменения?</h2>
+          <p>В текущей сцене есть несохранённые изменения.</p>
+        </div>
+        <div class="confirmation-actions">
+          <button class="command-button primary" id="new-scene-save" type="button">
+            <i data-lucide="save"></i>
+            <span>Сохранить</span>
+          </button>
+          <button class="command-button" id="new-scene-discard" type="button">
+            <span>Не сохранять</span>
+          </button>
+          <button class="command-button" id="new-scene-cancel" type="button">
+            <span>Отмена</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="file-manager-overlay" id="file-manager-overlay" hidden>
+      <section class="file-manager-dialog" role="dialog" aria-modal="true" aria-labelledby="file-manager-title">
+        <header class="file-manager-header">
+          <div>
+            <h2 id="file-manager-title">Мои сцены</h2>
+            <p>Файлы и папки</p>
+          </div>
+          <button class="icon-button" id="file-manager-close" type="button" title="Закрыть" aria-label="Закрыть">
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+
+        <div class="file-manager-toolbar">
+          <nav class="file-breadcrumbs" id="file-breadcrumbs" aria-label="Путь к папке"></nav>
+          <div class="file-toolbar-actions">
+            <button class="command-button" id="file-new-folder" type="button">
+              <i data-lucide="folder-plus"></i>
+              <span>Папка</span>
+            </button>
+            <button class="command-button primary" id="file-save-here" type="button">
+              <i data-lucide="save"></i>
+              <span>Сохранить сюда</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="new-folder-form" id="new-folder-form" hidden>
+          <input id="new-folder-name" type="text" maxlength="80" placeholder="Название папки" autocomplete="off" />
+          <button class="command-button primary" type="submit">Создать</button>
+          <button class="icon-button" id="new-folder-cancel" type="button" title="Отмена" aria-label="Отмена">
+            <i data-lucide="x"></i>
+          </button>
+        </form>
+
+        <div class="file-manager-content" id="file-manager-content">
+          <div class="file-manager-loading">Загрузка...</div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/static/app.js?v=stable-derived-points-2"></script>
+  </body>
+</html>

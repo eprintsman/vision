@@ -1,10 +1,21 @@
 [project]
-name = "3d"
-version = "0.1.0"
-description = "FastAPI web service for stereometry drawings in 3D space"
+name = "vision-backend"
+version = "0.2.0"
+description = "FastAPI backend for Vision 3D drawing workspace"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.115.0",
+    "psycopg[binary]>=3.2.0",
     "uvicorn[standard]>=0.30.0",
 ]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests"]
