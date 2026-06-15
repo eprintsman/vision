@@ -33,6 +33,7 @@ services:
       DATABASE_CONNECT_TIMEOUT: "10"
     expose:
       - "8000"
+      - "80"
     volumes:
       - ./backend/data:/app/backend/data
     depends_on:
